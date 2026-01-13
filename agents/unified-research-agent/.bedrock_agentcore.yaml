@@ -1,0 +1,30 @@
+default_agent: unified_research_agent
+agents:
+  unified_research_agent:
+    name: unified_research_agent
+    entrypoint: /Users/hamzabma/demos/HCLS/riv-target-id/agents/unified-research-agent/unified_research_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::366950153493:role/agentcore-unified_research_agent-role
+      execution_role_auto_create: false
+      account: '366950153493'
+      region: us-east-1
+      ecr_repository: 366950153493.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-unified_research_agent
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: unified_research_agent-KDaOO84464
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:366950153493:runtime/unified_research_agent-KDaOO84464
+      agent_session_id: f9f8bed0-54d3-464b-9f2d-848ce3d98f03
+    codebuild:
+      project_name: bedrock-agentcore-unified_research_agent-builder
+      execution_role: arn:aws:iam::366950153493:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-1f1f7f04e9
+      source_bucket: bedrock-agentcore-codebuild-sources-366950153493-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null

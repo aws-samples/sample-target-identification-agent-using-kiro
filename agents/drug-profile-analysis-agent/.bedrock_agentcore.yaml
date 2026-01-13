@@ -1,0 +1,30 @@
+default_agent: drug_agent
+agents:
+  drug_agent:
+    name: drug_agent
+    entrypoint: /Users/hamzabma/demos/HCLS/riv-target-id/agents/drug-profile-analysis-agent/drug_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::366950153493:role/agentcore-drug_agent-role
+      execution_role_auto_create: false
+      account: '366950153493'
+      region: us-east-1
+      ecr_repository: 366950153493.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-drug_agent
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: drug_agent-dOe8sd3pag
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:366950153493:runtime/drug_agent-dOe8sd3pag
+      agent_session_id: 09f752f0-ea89-4d3a-ba0c-98ca8fdd59ea
+    codebuild:
+      project_name: bedrock-agentcore-drug_agent-builder
+      execution_role: arn:aws:iam::366950153493:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-66d84b10b9
+      source_bucket: bedrock-agentcore-codebuild-sources-366950153493-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null

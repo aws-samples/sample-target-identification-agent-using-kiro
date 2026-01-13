@@ -1,0 +1,125 @@
+*.d.ts
+!vite-env.d.ts
+# Compiled TypeScript files (CDK infrastructure)
+lib/**/*.js
+lib/**/*.js.map
+# But keep specific frontend build files
+!lib/stacks/frontend/app/dist/**/*.js
+
+# Compiled config files
+commitlint.config.js
+eslint.config.js
+bin/**/*.js
+tools/**/*.js
+
+node_modules
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+
+# Zip files
+*.zip
+
+dist
+dist/*
+
+.venv
+.vscode
+
+# Temporary files
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# Log files
+*.log
+logs/
+
+# Cache files
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.pytest_cache/
+*.egg-info/
+.mypy_cache/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+
+# Environment files with secrets
+# Note: .env is committed for POC purposes only
+# Remove from version control before sharing with customers
+
+# Security: Credential files
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*secret*
+*password*
+*.crt
+*.cer
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# Security: Environment files
+.env
+.env.*
+!.env.example
+!.env.template
+.envrc
+
+# Security: AWS credentials
+.aws/credentials
+.aws/config
+
+# Security: SSH keys
+.ssh/
+
+# Security: API keys and tokens
+*apikey*
+*api-key*
+*api_key*
+*token*
+*bearer*
+
+# Security: Jupyter notebook outputs (may contain sensitive data)
+*.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Security: Local MCP configuration (may contain API keys)
+.kiro/settings/mcp.local.json
+
+# Security: Temporary credential files
+*.credentials
+*.auth
+*.oauth
+
+# Security: Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Security: Backup files that may contain sensitive data
+*.bak
+*.backup
+*~
+
+# Security: IDE-specific files that may contain credentials
+.idea/
+*.iml
+.vscode/settings.json
+.vscode/launch.json

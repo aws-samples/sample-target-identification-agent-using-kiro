@@ -1,0 +1,26 @@
+{
+    "name": "uspto-patent-search-tool",
+    "version": "1.0.0",
+    "description": "USPTO Patent Search Tool for Amazon Bedrock AgentCore Gateway",
+    "main": "index.ts",
+    "scripts": {
+        "build": "tsc",
+        "test": "jest"
+    },
+    "dependencies": {
+        "axios": "^1.6.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "typescript": "^5.0.0"
+    },
+    "keywords": [
+        "uspto",
+        "patent",
+        "search",
+        "agentcore",
+        "bedrock"
+    ],
+    "author": "Target Identification Platform",
+    "license": "Apache-2.0"
+}

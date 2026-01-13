@@ -1,0 +1,65 @@
+[
+    {
+        "name": "search_drugs_by_name",
+        "description": "Search FDA database for drugs by brand name, generic name, or active ingredient. Returns comprehensive drug information including regulatory status, formulations, and sponsor details.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "drug_name": {
+                    "type": "string",
+                    "description": "Name of the drug to search for (brand name, generic name, or active ingredient). Examples: 'Herceptin', 'trastuzumab', 'bevacizumab'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return (1-100, default: 10)"
+                }
+            },
+            "required": ["drug_name"]
+        }
+    },
+    {
+        "name": "search_drugs_by_sponsor",
+        "description": "Search FDA database for all drugs from a specific pharmaceutical sponsor/manufacturer. Returns portfolio analysis including therapeutic areas, approval timeline, and drug distribution.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "sponsor_name": {
+                    "type": "string",
+                    "description": "Name of the pharmaceutical sponsor/manufacturer. Examples: 'Genentech', 'Pfizer Inc', 'Novartis'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of drugs to return (1-100, default: 20)"
+                }
+            },
+            "required": ["sponsor_name"]
+        }
+    },
+    {
+        "name": "search_cardiotoxic_drugs",
+        "description": "Search FDA database for drugs with known cardiotoxicity concerns. Returns risk analysis categorizing drugs by cardiotoxicity risk level (HIGH, MODERATE, LOW) and provides safety recommendations.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of cardiotoxic drugs to return (1-100, default: 50)"
+                }
+            }
+        }
+    },
+    {
+        "name": "get_drug_approval_history",
+        "description": "Get detailed FDA approval history and regulatory timeline for a specific drug application. Returns comprehensive submission history, approval dates, and regulatory milestones.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "application_number": {
+                    "type": "string",
+                    "description": "FDA application number (e.g., 'NDA021743' for Herceptin, 'BLA125085' for Avastin). Must include the application type prefix (NDA, BLA, ANDA, etc.)"
+                }
+            },
+            "required": ["application_number"]
+        }
+    }
+]

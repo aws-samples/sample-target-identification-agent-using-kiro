@@ -1,0 +1,104 @@
+{
+    "name": "riv-target-id",
+    "description": "",
+    "version": "0.0.1",
+    "author": "",
+    "license": "Apache License Version 2.0",
+    "private": true,
+    "bin": {
+        "index": "bin/index.js"
+    },
+    "workspaces": [
+        "lib/stacks/frontend/app"
+    ],
+    "scripts": {
+        "preinstall": "npm config set registry=https://registry.npmjs.com/",
+        "postinstall": "pip install uv && uv venv --allow-existing && uv tool install ruff ",
+        "prepare": "husky",
+        "format": "prettier --write . && ruff format .",
+        "lint": "eslint . && ruff check .",
+        "kit": "npx tsx tools/cli.ts",
+        "export": "npx tsx tools/export.ts",
+        "stage": "npx generate-changelog && git add -A",
+        "commit": "npx cz",
+        "build": "tsc",
+        "watch": "tsc -w",
+        "test": "jest",
+        "cdk": "npx aws-cdk@2.1033.0",
+        "setup:athena": "python3 scripts/setup-athena-workgroup.py",
+        "setup:athena:delete": "python3 scripts/setup-athena-workgroup.py --delete"
+    },
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx}": [
+            "prettier --write",
+            "eslint --fix"
+        ],
+        "*.{json,yaml,yml,md,html,css}": [
+            "prettier --write"
+        ],
+        "*.py": [
+            "ruff format",
+            "ruff check"
+        ]
+    },
+    "config": {
+        "commitizen": {
+            "path": "./node_modules/cz-conventional-changelog"
+        }
+    },
+    "engines": {
+        "node": "22.8.0"
+    },
+    "devDependencies": {
+        "@aws-sdk/client-cloudformation": "^3.913.0",
+        "@aws-sdk/client-cognito-identity-provider": "^3.857.0",
+        "@aws-sdk/client-secrets-manager": "^3.857.0",
+        "@aws-sdk/credential-providers": "^3.857.0",
+        "@commitlint/cli": "^19.8.1",
+        "@commitlint/config-conventional": "^19.8.1",
+        "@commitlint/prompt-cli": "^19.8.1",
+        "@commitlint/types": "^19.8.1",
+        "@inquirer/prompts": "^7.8.0",
+        "@types/archiver": "^6.0.3",
+        "@types/aws-lambda": "^8.10.152",
+        "@types/jest": "^29.5.14",
+        "@types/node": "22.7.9",
+        "@typescript-eslint/eslint-plugin": "^8.37.0",
+        "@typescript-eslint/parser": "^8.37.0",
+        "archiver": "^7.0.1",
+        "aws-cdk": "^2.1033.0",
+        "chalk": "4.1.0",
+        "commander": "^14.0.0",
+        "commitizen": "^4.3.1",
+        "cz-conventional-changelog": "^3.3.0",
+        "dotenv": "^17.2.3",
+        "esbuild": "^0.25.11",
+        "eslint": "^9.32.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.3",
+        "globals": "^15.15.0",
+        "husky": "^9.1.6",
+        "jest": "^29.7.0",
+        "lint-staged": "^15.5.2",
+        "prettier": "^3.6.2",
+        "ts-jest": "^29.4.0",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.20.3",
+        "typescript": "~5.8.3",
+        "typescript-eslint": "^8.37.0",
+        "yaml": "^2.8.0"
+    },
+    "dependencies": {
+        "@aws-amplify/data-construct": "^1.16.3",
+        "@aws-cdk/aws-bedrock-agentcore-alpha": "^2.230.0-alpha.0",
+        "@aws-cdk/aws-lambda-python-alpha": "^2.230.0-alpha.0",
+        "@aws-sdk/client-codebuild": "^3.857.0",
+        "@aws/pdk": "^0.26.14",
+        "@cdklabs/generative-ai-cdk-constructs": "^0.1.309",
+        "aws-appsync": "^4.1.10",
+        "aws-cdk-lib": "^2.230.0",
+        "axios": "^1.13.1",
+        "cdk-nag": "^2.36.48",
+        "constructs": "^10.4.2"
+    }
+}

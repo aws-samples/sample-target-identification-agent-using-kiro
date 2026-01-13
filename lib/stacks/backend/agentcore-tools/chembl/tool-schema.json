@@ -1,0 +1,176 @@
+[
+    {
+        "name": "search_compounds",
+        "description": "Search ChEMBL database for compounds by name, synonym, or identifier. Essential for drug discovery and compound identification.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Search query (compound name, synonym, or identifier). Examples: 'aspirin', 'trastuzumab', 'CHEMBL59'"
+                },
+                "limit": {
+                    "type": "number",
+                    "description": "Number of results to return (1-1000, default: 25)",
+                    "minimum": 1,
+                    "maximum": 1000
+                },
+                "offset": {
+                    "type": "number",
+                    "description": "Number of results to skip (default: 0)",
+                    "minimum": 0
+                }
+            },
+            "required": [
+                "query"
+            ]
+        }
+    },
+    {
+        "name": "get_compound_info",
+        "description": "Get detailed information for a specific compound by ChEMBL ID. Critical for comprehensive compound analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL compound ID (e.g., CHEMBL59 for aspirin, CHEMBL1201585 for trastuzumab)"
+                }
+            },
+            "required": [
+                "chembl_id"
+            ]
+        }
+    },
+    {
+        "name": "get_compound_structure",
+        "description": "Retrieve chemical structure information in various formats. Essential for structural analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL compound ID"
+                }
+            },
+            "required": [
+                "chembl_id"
+            ]
+        }
+    },
+    {
+        "name": "search_targets",
+        "description": "Search for biological targets by name or type. Critical for target identification and validation.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Target name or search query. Examples: 'HER2', 'EGFR', 'kinase'"
+                },
+                "target_type": {
+                    "type": "string",
+                    "description": "Target type filter (e.g., SINGLE PROTEIN, PROTEIN COMPLEX)"
+                },
+                "organism": {
+                    "type": "string",
+                    "description": "Organism filter (e.g., Homo sapiens)"
+                },
+                "limit": {
+                    "type": "number",
+                    "description": "Number of results to return (1-1000, default: 25)",
+                    "minimum": 1,
+                    "maximum": 1000
+                }
+            },
+            "required": [
+                "query"
+            ]
+        }
+    },
+    {
+        "name": "get_target_info",
+        "description": "Get detailed information for a specific target by ChEMBL target ID. Essential for target analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL target ID (e.g., CHEMBL2095173 for HER2)"
+                }
+            },
+            "required": [
+                "chembl_id"
+            ]
+        }
+    },
+    {
+        "name": "search_activities",
+        "description": "Search bioactivity measurements and assay results. Critical for understanding compound potency and selectivity.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target_chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL target ID filter"
+                },
+                "assay_chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL assay ID filter"
+                },
+                "molecule_chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL compound ID filter"
+                },
+                "activity_type": {
+                    "type": "string",
+                    "description": "Activity type (e.g., IC50, Ki, EC50)"
+                },
+                "limit": {
+                    "type": "number",
+                    "description": "Number of results to return (1-1000, default: 25)",
+                    "minimum": 1,
+                    "maximum": 1000
+                }
+            },
+            "required": []
+        }
+    },
+    {
+        "name": "get_assay_info",
+        "description": "Get detailed information for a specific assay by ChEMBL assay ID. Important for understanding experimental context.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chembl_id": {
+                    "type": "string",
+                    "description": "ChEMBL assay ID (e.g., CHEMBL1217643)"
+                }
+            },
+            "required": [
+                "chembl_id"
+            ]
+        }
+    },
+    {
+        "name": "batch_compound_lookup",
+        "description": "Process multiple ChEMBL IDs efficiently. Useful for high-throughput analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chembl_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Array of ChEMBL compound IDs (1-50)",
+                    "minItems": 1,
+                    "maxItems": 50
+                }
+            },
+            "required": [
+                "chembl_ids"
+            ]
+        }
+    }
+]

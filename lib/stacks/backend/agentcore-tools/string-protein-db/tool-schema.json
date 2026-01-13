@@ -1,0 +1,115 @@
+[
+    {
+        "name": "search_protein_interactions",
+        "description": "Search STRING database for protein-protein interactions. Returns interaction partners, confidence scores, and evidence types for molecular network analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "proteins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of protein identifiers (gene names, UniProt IDs, Ensembl IDs). Examples: ['TP53', 'BRCA1', 'EGFR'] or ['P04637', 'P38398']"
+                },
+                "species": {
+                    "type": "integer",
+                    "description": "NCBI taxonomy identifier for species (default: 9606 for Homo sapiens). Common values: 9606 (human), 10090 (mouse), 10116 (rat)"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of interactions to return (1-100, default: 10)"
+                }
+            },
+            "required": ["proteins"]
+        }
+    },
+    {
+        "name": "get_functional_enrichment",
+        "description": "Perform functional enrichment analysis for a set of proteins using STRING database. Returns GO terms, KEGG pathways, and statistical significance for pathway mapping.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "proteins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of protein identifiers for enrichment analysis. Examples: ['TP53', 'BRCA1', 'EGFR', 'MYC', 'RB1']"
+                },
+                "species": {
+                    "type": "integer",
+                    "description": "NCBI taxonomy identifier for species (default: 9606 for Homo sapiens)"
+                }
+            },
+            "required": ["proteins"]
+        }
+    },
+    {
+        "name": "get_network_data",
+        "description": "Retrieve protein interaction network topology and data from STRING database. Returns network nodes, edges, clustering information, and graph properties for network analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "proteins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of protein identifiers to build network around. Examples: ['TP53', 'BRCA1', 'EGFR']"
+                },
+                "species": {
+                    "type": "integer",
+                    "description": "NCBI taxonomy identifier for species (default: 9606 for Homo sapiens)"
+                },
+                "network_type": {
+                    "type": "string",
+                    "description": "Type of network to retrieve (default: 'functional'). Options: 'functional', 'physical', 'all'"
+                }
+            },
+            "required": ["proteins"]
+        }
+    },
+    {
+        "name": "get_protein_annotations",
+        "description": "Get comprehensive protein annotations and functional information from STRING database. Returns descriptions, subcellular localization, domains, and GO terms.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "proteins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of protein identifiers to annotate. Examples: ['TP53', 'BRCA1', 'EGFR']"
+                },
+                "species": {
+                    "type": "integer",
+                    "description": "NCBI taxonomy identifier for species (default: 9606 for Homo sapiens)"
+                }
+            },
+            "required": ["proteins"]
+        }
+    },
+    {
+        "name": "resolve_protein_identifiers",
+        "description": "Map between different protein identifier types (gene names, UniProt IDs, Ensembl IDs) using STRING database. Returns identifier mappings and disambiguation information.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "identifiers": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of protein identifiers in various formats to resolve. Examples: ['TP53', 'P04637', 'ENSG00000141510']"
+                },
+                "species": {
+                    "type": "integer",
+                    "description": "NCBI taxonomy identifier for species (default: 9606 for Homo sapiens)"
+                }
+            },
+            "required": ["identifiers"]
+        }
+    }
+]

@@ -1,0 +1,131 @@
+.ai-assistant-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ai-circle {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Outer circle - lightest pink/purple */
+.ai-circle-outer {
+    background: radial-gradient(circle, rgba(232, 221, 255, 0.4) 0%, rgba(232, 221, 255, 0.2) 100%);
+}
+
+/* Middle circle - medium pink/purple */
+.ai-circle-middle {
+    background: radial-gradient(circle, rgba(200, 170, 255, 0.5) 0%, rgba(200, 170, 255, 0.3) 100%);
+}
+
+/* Inner circle - vibrant purple/blue gradient */
+.ai-circle-inner {
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #3b82f6 100%);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* Loading animation - pulsing effect */
+.ai-circle-outer.loading {
+    animation: pulse-outer 2s ease-in-out infinite;
+}
+
+.ai-circle-middle.loading {
+    animation: pulse-middle 2s ease-in-out infinite;
+    animation-delay: 0.2s;
+}
+
+.ai-circle-inner.loading {
+    animation: pulse-inner 2s ease-in-out infinite;
+    animation-delay: 0.4s;
+}
+
+/* Idle animation - subtle breathing effect */
+.ai-circle-outer.idle {
+    animation: breathe-outer 4s ease-in-out infinite;
+}
+
+.ai-circle-middle.idle {
+    animation: breathe-middle 4s ease-in-out infinite;
+}
+
+.ai-circle-inner.idle {
+    animation: breathe-inner 4s ease-in-out infinite;
+}
+
+/* Keyframes for loading state */
+@keyframes pulse-outer {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.6;
+    }
+}
+
+@keyframes pulse-middle {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.7;
+    }
+}
+
+@keyframes pulse-inner {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.95;
+    }
+}
+
+/* Keyframes for idle state - very subtle */
+@keyframes breathe-outer {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.02);
+        opacity: 0.45;
+    }
+}
+
+@keyframes breathe-middle {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.015);
+        opacity: 0.55;
+    }
+}
+
+@keyframes breathe-inner {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01);
+    }
+}

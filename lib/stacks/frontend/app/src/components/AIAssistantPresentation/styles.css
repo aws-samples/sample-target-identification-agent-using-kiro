@@ -1,0 +1,67 @@
+/* AI Assistant Icon */
+.ai-icon-outer {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(147, 51, 234, 0.1) 0%,
+    rgba(147, 51, 234, 0.05) 50%,
+    rgba(147, 51, 234, 0.02) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.ai-icon-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #4B6FDC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+}
+
+/* Typography */
+.assistant-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #000716;
+}
+
+.assistant-description {
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: #5f6b7a;
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+/* Action Buttons */
+.action-buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .action-buttons-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

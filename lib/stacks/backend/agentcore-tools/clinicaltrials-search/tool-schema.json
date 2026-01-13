@@ -1,0 +1,66 @@
+[
+    {
+        "name": "search_trials",
+        "description": "Search ClinicalTrials.gov for clinical trials by various criteria. Returns comprehensive trial information including study details, interventions, outcomes, and eligibility criteria.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "condition": {
+                    "type": "string",
+                    "description": "Medical condition or disease being studied. Examples: 'breast cancer', 'heart failure', 'diabetes', 'cardiotoxicity'"
+                },
+                "intervention": {
+                    "type": "string",
+                    "description": "Therapeutic intervention or treatment being studied. Examples: 'trastuzumab', 'Herceptin', 'immunotherapy', 'targeted therapy'"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Keywords to search in study titles. Examples: 'HER2 positive', 'cardioprotection', 'biomarker'"
+                },
+                "outcome": {
+                    "type": "string",
+                    "description": "Primary or secondary outcome measures. Examples: 'overall survival', 'cardiac function', 'safety'"
+                },
+                "location": {
+                    "type": "string",
+                    "description": "Geographic location of the study. Examples: 'United States', 'California', 'Mayo Clinic'"
+                },
+                "sponsor": {
+                    "type": "string",
+                    "description": "Study sponsor organization. Examples: 'Genentech', 'National Cancer Institute', 'Pfizer'"
+                },
+                "lead_sponsor": {
+                    "type": "string",
+                    "description": "Lead sponsor organization. Examples: 'Roche', 'NIH', 'University of California'"
+                },
+                "study_id": {
+                    "type": "string",
+                    "description": "Specific study identifier or NCT number. Examples: 'NCT01234567'"
+                },
+                "patient": {
+                    "type": "string",
+                    "description": "Patient population characteristics. Examples: 'adult', 'pediatric', 'elderly'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return (1-100, default: 10)"
+                }
+            },
+            "required": []
+        }
+    },
+    {
+        "name": "get_trial_details",
+        "description": "Get detailed information about a specific clinical trial using its NCT identifier. Returns comprehensive study details including eligibility criteria, interventions, outcomes, and sponsor information.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "nctId": {
+                    "type": "string",
+                    "description": "NCT identifier for the clinical trial. Examples: 'NCT01234567', 'NCT02345678'"
+                }
+            },
+            "required": ["nctId"]
+        }
+    }
+]

@@ -1,0 +1,9 @@
+/* TopBar menu dropdown override - force transparent background on hover */
+button[class*="awsui"][class*="button"],
+button[class*="awsui"][class*="button"]:hover,
+button[class*="awsui"][class*="button"]:focus,
+button[class*="awsui"][class*="button"]:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
