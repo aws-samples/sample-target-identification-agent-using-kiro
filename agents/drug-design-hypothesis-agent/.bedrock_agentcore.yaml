@@ -1,0 +1,30 @@
+default_agent: drug_design_hypothesis_agent
+agents:
+  drug_design_hypothesis_agent:
+    name: drug_design_hypothesis_agent
+    entrypoint: /Users/hamzabma/demos/HCLS/riv-target-id/agents/drug-design-hypothesis-agent/drug_design_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::366950153493:role/agentcore-drug_design_hypothesis_agent-role
+      execution_role_auto_create: false
+      account: '366950153493'
+      region: us-east-1
+      ecr_repository: 366950153493.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-drug_design_hypothesis_agent
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: drug_design_hypothesis_agent-CbWCCo4vvD
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:366950153493:runtime/drug_design_hypothesis_agent-CbWCCo4vvD
+      agent_session_id: 806fd371-1924-413e-9870-96dcf308c938
+    codebuild:
+      project_name: bedrock-agentcore-drug_design_hypothesis_agent-builder
+      execution_role: arn:aws:iam::366950153493:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-13b1d47e08
+      source_bucket: bedrock-agentcore-codebuild-sources-366950153493-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null

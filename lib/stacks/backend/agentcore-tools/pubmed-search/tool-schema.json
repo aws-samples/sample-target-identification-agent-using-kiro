@@ -1,0 +1,93 @@
+[
+    {
+        "name": "search_literature_by_topic",
+        "description": "Search PubMed literature by research topic or keywords. Returns comprehensive literature analysis with relevance scoring, research type classification, and clinical relevance assessment.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "topic": {
+                    "type": "string",
+                    "description": "Research topic or keywords to search for. Examples: 'cardiotoxicity mechanisms', 'HER2 targeted therapy', 'biomarker discovery'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return (1-100, default: 10)"
+                },
+                "years_back": {
+                    "type": "integer",
+                    "description": "Number of years back to search from current date (default: 5)"
+                }
+            },
+            "required": ["topic"]
+        }
+    },
+    {
+        "name": "search_drug_literature",
+        "description": "Search PubMed for literature specifically about a drug or therapeutic compound. Returns drug-specific analysis including safety signals, efficacy indicators, and research trends.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "drug_name": {
+                    "type": "string",
+                    "description": "Name of the drug or therapeutic compound. Examples: 'trastuzumab', 'Herceptin', 'bevacizumab'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return (1-100, default: 20)"
+                },
+                "focus_areas": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Optional list of focus areas to narrow the search. Examples: ['cardiotoxicity', 'mechanism of action', 'clinical trials', 'safety profile']"
+                }
+            },
+            "required": ["drug_name"]
+        }
+    },
+    {
+        "name": "search_biomarker_literature",
+        "description": "Search PubMed for literature about biomarkers and their clinical applications. Returns biomarker analysis including validation studies, diagnostic utility, and prognostic value.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "biomarker": {
+                    "type": "string",
+                    "description": "Name of the biomarker (gene, protein, metabolite, etc.). Examples: 'HER2', 'BRCA1', 'troponin', 'EGFR'"
+                },
+                "disease_context": {
+                    "type": "string",
+                    "description": "Optional disease context to focus the search. Examples: 'breast cancer', 'heart failure', 'lung cancer'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return (1-100, default: 15)"
+                }
+            },
+            "required": ["biomarker"]
+        }
+    },
+    {
+        "name": "search_clinical_trials_literature",
+        "description": "Search PubMed for clinical trial literature and systematic reviews. Returns clinical trial analysis including study phases, outcome measures, and patient populations.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "intervention": {
+                    "type": "string",
+                    "description": "Therapeutic intervention or treatment being studied. Examples: 'trastuzumab', 'immunotherapy', 'targeted therapy'"
+                },
+                "condition": {
+                    "type": "string",
+                    "description": "Optional medical condition or disease context. Examples: 'breast cancer', 'heart failure', 'solid tumors'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of results to return (1-100, default: 25)"
+                }
+            },
+            "required": ["intervention"]
+        }
+    }
+]

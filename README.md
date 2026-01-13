@@ -1,93 +1,160 @@
-# riv-target-id
+# Target Identification Platform
 
+## Target ID Overview
 
+The Target Identification Platform is an AI-powered drug discovery platform for pharmaceutical R&D teams. It leverages gen AI to accelerate target identification, risk assessment, and drug design hypothesis generation through intelligent analysis of biomedical datasets and literature.
 
-## Getting started
+The platform addresses complex challenges in drug target identification by providing AI-driven insights across drug mechanisms, patient populations, molecular pathways, and safety profiles. It enables pharmaceutical researchers to identify safer, more effective therapeutic targets while reducing development timelines and costs.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Architecture
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+The platform uses a cloud-native, AI architecture built on AWS services:
 
-## Add your files
+**Core Components:**
+- **Strands SDK** for AI agent development and orchestration
+- **AWS Bedrock AgentCore** for agent runtime and model access
+- **Claude Haiku 4.5** for advanced reasoning and analysis
+- **React 18 + TypeScript** for the frontend UI
+- **Python + FastAPI** for agent services
+- **AWS CDK** for infrastructure as code
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+**Agent Architecture:**
+
+The platform offers:
+
+**Unified Research Agent** : Single comprehensive agent handling all pharmaceutical research domains with intelligent tool selection and seamless cross-domain integration.
+
+**AWS Services:**
+- Amazon Bedrock for foundation models and agent capabilities
+- Amazon ECS Fargate for containerized agent services
+- Amazon DynamoDB for chat history and agent state
+- Amazon S3 for biomedical datasets and file storage
+- Amazon Cognito for authentication
+- Amazon API Gateway for secure API management
+- AWS Lambda for serverless functions
+
+## Key Features
+
+- **Intelligent Drug Profiling**: AI-powered analysis of drug mechanisms, toxicities, and pharmacological properties
+- **Patient Risk Stratification**: Advanced analytics for identifying vulnerable patient populations and biomarkers
+- **Molecular Pathway Intelligence**: Comprehensive mapping of protein interactions and signaling pathways
+- **Target Safety Assessment**: Predictive analysis of cardioprotective and safety mechanisms
+- **Drug Design Optimization**: AI-assisted hypothesis generation for improved therapeutic design
+- **React-Based Chat Interface**: Modern, responsive UI for real-time agent interactions
+- **Persistent Conversation History**: Resume research sessions seamlessly with AgentCore Memory
+- **Biomedical Tool Integration**: Direct access to PubMed, FDA databases, ChEMBL, STRING, ClinicalTrials.gov, USPTO patents, and more
+
+## Repo Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.aws.dev/genai-labs/demo-assets/riv-target-id.git
-git branch -M main
-git push -uf origin main
+target-identification-platform/
+├── agents/                         # Strands SDK Agent implementations
+│   ├── unified-research-agent/    # Single comprehensive agent (recommended)
+│   ├── medical-supervisor-agent/  # Multi-agent coordinator (not deployed in CDK)
+│   ├── drug-profile-analysis-agent/
+│   ├── patient-risk-assessment-agent/
+│   ├── pathway-mapping-agent/
+│   ├── cardioprotection-target-agent/
+│   ├── drug-design-hypothesis-agent/
+│   └── framework/                 # Shared utilities and types
+├── lib/                           # AWS CDK infrastructure
+│   ├── stacks/                    # CDK stack definitions
+│   │   ├── backend/              # Backend services
+│   │   │   ├── agentcore-unified-research-agent/
+│   │   │   ├── agentcore-memory/
+│   │   │   ├── agentcore-stream/
+│   │   │   └── agentcore-database-gateway/
+│   │   └── frontend/             # React UI deployment
+│   └── constructs/               # Reusable CDK constructs
+├── gateways/                      # MCP Gateway implementations
+│   └── database/                 # Database Gateway - All biomedical tools
+│       ├── function/             # Lambda function implementation
+│       │   ├── database.py       # Tool definitions (PubMed, FDA, USPTO, etc.)
+│       │   └── lambda_function.py
+│       └── tool_description/     # Tool schemas for AgentCore
+├── tools/                         # Legacy biomedical API tools (deprecated)
+├── docs/                          # Documentation
+└── scripts/                       # Deployment and utility scripts
 ```
 
-## Integrate with your tools
+**Note:** All biomedical tools used by the Unified Research Agent are defined in `gateways/database/function/database.py`. This includes PubMed, FDA, ChEMBL, STRING, ClinicalTrials.gov, USPTO patents, and more.
 
-- [ ] [Set up project integrations](https://gitlab.aws.dev/genai-labs/demo-assets/riv-target-id/-/settings/integrations)
+## Prerequisites
 
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **AWS Account** with Bedrock access enabled
+- **AWS CLI** configured with credentials
+- **Node.js** 18+ and npm
+- **Python** 3.11+
+- **Docker** (for agent deployment)
+- **USPTO API Key** (for patent search functionality)
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd target-identification-platform
+   ```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+2. **Install dependencies:**
+   ```bash
+   # Install Node.js dependencies
+   npm install
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+   # Install Python dependencies
+   pip install -r requirements.txt
+   ```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+3. **Bootstrap AWS CDK** (first time only):
+   ```bash
+   cdk bootstrap
+   ```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Configuration
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### USPTO API Key Setup
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The platform requires a USPTO API key for patent search functionality:
 
-## License
-For open source projects, say how it is licensed.
+1. **Create `.env` file** in the project root:
+   ```bash
+   USPTO_API_KEY=your_uspto_api_key_here
+   ```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+2. **Obtain USPTO API Key**:
+   - Register at [USPTO Developer Portal](https://developer.uspto.gov/)
+   - Generate an API key for the Patent Application Search API
+   - Add the key to your `.env` file
+
+
+## Deployment
+
+Use the interactive kit menu for all deployment operations:
+
+```bash
+npm run kit
+```
+
+The kit provides an interactive menu for:
+- Configuring AWS credentials
+- Bootstrapping your AWS account
+- Deploying CDK stacks
+- Managing Cognito users
+- Testing the frontend locally
+
+## Example Queries
+
+Once deployed, try these queries with the Unified Research Agent:
+
+- "What is the mechanism of action of Herceptin?"
+- "Which patient populations are most vulnerable to Herceptin cardiotoxicity?"
+- "What proteins interact with HER2 in cardiac tissue?"
+- "Search for patents related to HER2-targeted antibody therapies"
+- "How could Herceptin be modified to reduce cardiac binding?"
+- "Analyze Herceptin's cardiotoxicity risk and suggest safer targeting strategies"
+
+## Documentation
+
+- **Architecture Details**: See `docs/architecture.md`
+- **Agent Specifications**: See `.kiro/specs/` directory
+

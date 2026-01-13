@@ -1,0 +1,43 @@
+# Ignore Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env*
+
+# Ignore deployment scripts and configs
+*/deploy.py
+*/.bedrock_agentcore.yaml
+*/README.md
+*/test_*.py
+
+# Ignore other agent directories (only include framework and unified-research-agent)
+cardioprotection-target-agent/
+drug-design-hypothesis-agent/
+drug-profile-analysis-agent/
+genetic-risk-assessment/
+medical-supervisor-agent/
+pathway-mapping-agent/
+patient-risk-assessment-agent/
+
+# Ignore IDE and OS files
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Ignore git
+.git/
+.gitignore
+
+# Ignore documentation
+*.md
+!framework/*.md
+
+# Ignore images and other assets
+images/
+*.png
+*.jpg
+*.jpeg

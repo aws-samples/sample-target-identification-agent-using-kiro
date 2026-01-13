@@ -1,0 +1,100 @@
+[
+    {
+        "name": "search_patents_by_drug_name",
+        "description": "Search USPTO patent database for patents related to specific drugs, compounds, or therapeutic agents. Returns patent applications with inventor, assignee, filing date, and title information.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "drug_name": {
+                    "type": "string",
+                    "description": "Name of the drug, compound, or therapeutic agent to search for. Examples: 'trastuzumab', 'Herceptin', 'aspirin', 'imatinib'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of patent results to return (default: 25)"
+                }
+            },
+            "required": ["drug_name"]
+        }
+    },
+    {
+        "name": "search_patents_by_inventor",
+        "description": "Search USPTO patent database for patents by inventor name. Returns patent applications where the specified person is listed as an inventor.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "inventor_name": {
+                    "type": "string",
+                    "description": "Name of the inventor to search for. Examples: 'Smith, John', 'Jane Doe'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of patent results to return (default: 25)"
+                }
+            },
+            "required": ["inventor_name"]
+        }
+    },
+    {
+        "name": "search_patents_by_assignee",
+        "description": "Search USPTO patent database for patents by assignee/company name. Returns patent applications assigned to the specified organization.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "assignee_name": {
+                    "type": "string",
+                    "description": "Name of the assignee, company, or organization. Examples: 'Genentech', 'Pfizer', 'University of California'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of patent results to return (default: 25)"
+                }
+            },
+            "required": ["assignee_name"]
+        }
+    },
+    {
+        "name": "search_patents_by_date_range",
+        "description": "Search USPTO patent database for patents filed within a specific date range. Returns patent applications filed between the specified dates.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "start_date": {
+                    "type": "string",
+                    "description": "Start date for the search range in YYYY-MM-DD format. Examples: '2020-01-01', '2023-06-15'"
+                },
+                "end_date": {
+                    "type": "string",
+                    "description": "End date for the search range in YYYY-MM-DD format. Examples: '2023-12-31', '2024-01-15'"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of patent results to return (default: 25)"
+                }
+            },
+            "required": ["start_date", "end_date"]
+        }
+    },
+    {
+        "name": "uspto_search",
+        "description": "General USPTO patent search with flexible query terms. Supports free-text search across patent applications.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "search_query": {
+                    "type": "string",
+                    "description": "Search query string. Can include drug names, technology terms, or any patent-related keywords. Examples: 'nanobody', 'monoclonal antibody', 'cancer treatment'"
+                },
+                "filing_days_in_past": {
+                    "type": "integer",
+                    "description": "Optional: Limit search to patents filed within the last N days"
+                },
+                "limit": {
+                    "type": "integer",
+                    "description": "Maximum number of patent results to return (default: 25)"
+                }
+            },
+            "required": ["search_query"]
+        }
+    }
+]

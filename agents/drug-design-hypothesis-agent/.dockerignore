@@ -1,0 +1,11 @@
+
+# Auto-generated exclusions
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.git/
+images/
+.env*
+deploy.py
+.bedrock_agentcore.yaml
+README.md

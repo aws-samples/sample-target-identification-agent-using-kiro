@@ -1,0 +1,30 @@
+default_agent: patient_risk_agent
+agents:
+  patient_risk_agent:
+    name: patient_risk_agent
+    entrypoint: /Users/hamzabma/demos/HCLS/riv-target-id/agents/patient-risk-assessment-agent/patient_risk_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::366950153493:role/agentcore-patient_risk_agent-role
+      execution_role_auto_create: false
+      account: '366950153493'
+      region: us-east-1
+      ecr_repository: 366950153493.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-patient_risk_agent
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: patient_risk_agent-XPSsF7E6Qz
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:366950153493:runtime/patient_risk_agent-XPSsF7E6Qz
+      agent_session_id: b05b80da-bfd8-4d2b-bf29-be9d9b2a2165
+    codebuild:
+      project_name: bedrock-agentcore-patient_risk_agent-builder
+      execution_role: arn:aws:iam::366950153493:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-67791f61af
+      source_bucket: bedrock-agentcore-codebuild-sources-366950153493-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null

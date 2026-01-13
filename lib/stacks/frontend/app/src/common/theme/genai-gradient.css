@@ -1,0 +1,117 @@
+/**
+ * GenAI gradient button styling
+ * Applies purple-to-blue gradient to primary buttons
+ * Uses :where() to keep specificity low but override CloudScape theming
+ */
+
+/* Override CloudScape's CSS custom properties for primary buttons */
+:root {
+    --awsui-color-background-button-primary-default: linear-gradient(
+        90deg,
+        #8b5cf6 0%,
+        #3b82f6 100%
+    );
+    --awsui-color-background-button-primary-hover: linear-gradient(90deg, #7c3aed 0%, #2563eb 100%);
+    --awsui-color-background-button-primary-active: linear-gradient(
+        90deg,
+        #6d28d9 0%,
+        #1d4ed8 100%
+    );
+}
+
+/* Direct targeting of CloudScape button elements */
+button[data-variant="primary"]:not(:disabled),
+button[class*="variant-primary"]:not(:disabled) {
+    background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 100%) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+button[data-variant="primary"]:hover:not(:disabled),
+button[class*="variant-primary"]:hover:not(:disabled) {
+    background: linear-gradient(90deg, #7c3aed 0%, #2563eb 100%) !important;
+}
+
+button[data-variant="primary"]:active:not(:disabled),
+button[class*="variant-primary"]:active:not(:disabled) {
+    background: linear-gradient(90deg, #6d28d9 0%, #1d4ed8 100%) !important;
+}
+
+/* Disabled state - muted gradient */
+button[data-variant="primary"]:disabled,
+button[class*="variant-primary"]:disabled {
+    background: #e5e7eb !important;
+    /* border-color: #d1d5db !important; */
+    color: #9ca3af !important;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Apply gradient to all primary buttons except those in navigation */
+button[data-variant="primary"]:not(:disabled):not([style*="linear-gradient"]),
+button[class*="variant-primary"]:not(:disabled):not([style*="linear-gradient"]) {
+    background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 100%) !important;
+    /* border-color: transparent !important; */
+    color: #ffffff !important;
+}
+
+button[data-variant="primary"]:hover:not(:disabled):not([style*="linear-gradient"]),
+button[class*="variant-primary"]:hover:not(:disabled):not([style*="linear-gradient"]) {
+    background: linear-gradient(90deg, #7c3aed 0%, #2563eb 100%) !important;
+}
+
+button[data-variant="primary"]:active:not(:disabled):not([style*="linear-gradient"]),
+button[class*="variant-primary"]:active:not(:disabled):not([style*="linear-gradient"]) {
+    background: linear-gradient(90deg, #6d28d9 0%, #1d4ed8 100%) !important;
+}
+
+/* Normal buttons (Cancel, etc.) - gray styling - only target variant="normal" */
+button[data-variant="normal"]:not(:disabled),
+button[class*="variant-normal"]:not(:disabled) {
+    color: #6b7280 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+button[data-variant="normal"]:hover:not(:disabled),
+button[class*="variant-normal"]:hover:not(:disabled) {
+    background: #d1d5db !important;
+    /* border-color: #d1d5db !important; */
+    color: #d1d5db !important;
+}
+
+/* Input and item focus borders - purple to match GenAI theme */
+input:focus,
+textarea:focus,
+[class*="awsui-input"]:focus,
+[class*="awsui-textarea"]:focus,
+.awsui-input-focused,
+[data-awsui-focus-visible="true"] {
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Danger buttons (Delete, etc.) - light red styling - must override gradient */
+button[data-button-type="danger"][data-variant="primary"]:not(:disabled),
+button[data-button-type="danger"][class*="variant-primary"]:not(:disabled),
+button[data-button-type="danger"]:not(:disabled) {
+    background: #fee2e2 !important;
+    border-color: #fecaca !important;
+    color: #dc2626 !important;
+}
+
+button[data-button-type="danger"][data-variant="primary"]:hover:not(:disabled),
+button[data-button-type="danger"][class*="variant-primary"]:hover:not(:disabled),
+button[data-button-type="danger"]:hover:not(:disabled) {
+    background: #fecaca !important;
+    border-color: #fca5a5 !important;
+    color: #b91c1c !important;
+}
+
+button[data-button-type="danger"][data-variant="primary"]:active:not(:disabled),
+button[data-button-type="danger"][class*="variant-primary"]:active:not(:disabled),
+button[data-button-type="danger"]:active:not(:disabled) {
+    background: #fca5a5 !important;
+    border-color: #f87171 !important;
+    color: #991b1b !important;
+}

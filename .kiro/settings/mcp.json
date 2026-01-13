@@ -1,0 +1,115 @@
+{
+  "mcpServers": {
+    "awslabs.amazon-bedrock-agentcore-mcp-server": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.amazon-bedrock-agentcore-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "search_agentcore_docs",
+        "fetch_agentcore_doc",
+        "fetch_agentcore_doc",
+        "manage_agentcore_runtime"
+      ]
+    },
+    "strands": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "strands-agents-mcp-server"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "agent_tools",
+        "quickstart",
+        "search_docs",
+        "fetch_doc"
+      ]
+    },
+    "awslabs.core-mcp-server": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.core-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "prompt_understanding"
+      ]
+    },
+    "awslabs.aws-documentation-mcp-server": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.aws-documentation-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "AWS_DOCUMENTATION_PARTITION": "aws"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "search_documentation",
+        "read_documentation"
+      ]
+    },
+    "fetch": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "mcp-fetch@latest"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "fetch"
+      ]
+    },
+    "aws-cdk": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.cdk-mcp-server@latest"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "SearchGenAICDKConstructs"
+      ]
+    },
+    "aws-cfn": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.cfn-mcp-server@latest"
+      ],
+      "disabled": false
+    },
+    "aws-cloudwatch": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.cloudwatch-mcp-server@latest"
+      ],
+      "disabled": false
+    },
+    "awslabs.aws-api-mcp-server": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.aws-api-mcp-server@latest"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "aws-pricing": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": [
+        "awslabs.aws-pricing-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "AWS_PROFILE": "your-aws-profile",
+        "AWS_REGION": "us-east-1"
+      },
+      "disabled": false
+    }
+  }
+}

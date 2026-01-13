@@ -1,0 +1,119 @@
+{
+    "toolSpec": {
+        "name": "FAERSSearchTool",
+        "description": "FDA FAERS Search Tool for adverse event analysis and drug safety assessment",
+        "inputSchema": {
+            "json": {
+                "type": "object",
+                "properties": {
+                    "tool_name": {
+                        "type": "string",
+                        "description": "Name of the FAERS tool to invoke",
+                        "enum": [
+                            "search_adverse_events_by_drug",
+                            "get_drug_safety_profile",
+                            "search_patient_risk_factors",
+                            "compare_drug_safety_profiles",
+                            "get_adverse_event_timeline"
+                        ]
+                    },
+                    "parameters": {
+                        "type": "object",
+                        "description": "Parameters for the selected tool",
+                        "properties": {
+                            "drug_name": {
+                                "type": "string",
+                                "description": "Name of the drug to search for (brand name, generic name, or active ingredient)"
+                            },
+                            "drug_names": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "List of drug names for comparison (2-5 drugs)",
+                                "minItems": 2,
+                                "maxItems": 5
+                            },
+                            "filters": {
+                                "type": "object",
+                                "description": "Search filters for patient risk analysis",
+                                "properties": {
+                                    "adverse_event": {
+                                        "type": "string",
+                                        "description": "Specific adverse event to filter by"
+                                    },
+                                    "demographic_filters": {
+                                        "type": "object",
+                                        "description": "Demographic filters for patient analysis"
+                                    }
+                                }
+                            },
+                            "date_range": {
+                                "type": "object",
+                                "description": "Date range filter for adverse events",
+                                "properties": {
+                                    "start": {
+                                        "type": "string",
+                                        "description": "Start date (YYYY-MM-DD format)"
+                                    },
+                                    "end": {
+                                        "type": "string",
+                                        "description": "End date (YYYY-MM-DD format)"
+                                    }
+                                }
+                            },
+                            "severity_filter": {
+                                "type": "string",
+                                "description": "Filter by adverse event severity",
+                                "enum": ["all", "serious", "fatal"]
+                            },
+                            "age_group": {
+                                "type": "string",
+                                "description": "Filter by patient age group",
+                                "enum": ["all", "pediatric", "adult", "elderly"]
+                            },
+                            "limit": {
+                                "type": "integer",
+                                "description": "Maximum number of results to return",
+                                "minimum": 1,
+                                "maximum": 200,
+                                "default": 50
+                            },
+                            "comparison_period": {
+                                "type": "string",
+                                "description": "Time period for safety profile comparison",
+                                "enum": ["1year", "2years", "5years", "all"]
+                            },
+                            "include_demographics": {
+                                "type": "boolean",
+                                "description": "Include demographic breakdown in safety profile",
+                                "default": true
+                            },
+                            "time_granularity": {
+                                "type": "string",
+                                "description": "Time granularity for timeline analysis",
+                                "enum": ["quarter", "year"],
+                                "default": "quarter"
+                            },
+                            "event_types": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "Specific adverse event types to include in timeline"
+                            },
+                            "comparison_metrics": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "Metrics to include in drug safety comparison"
+                            }
+                        }
+                    }
+                },
+                "required": ["tool_name", "parameters"]
+            }
+        }
+    }
+}

@@ -1,0 +1,140 @@
+[
+    {
+        "name": "search_pathways",
+        "description": "Search for biological pathways by name, description, or keywords. Returns comprehensive pathway information for systems biology analysis and drug target identification.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Search query (pathway name, process, keywords). Examples: 'apoptosis', 'HER2 signaling', 'cardiac development'"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": ["pathway", "reaction", "protein", "complex", "disease"],
+                    "description": "Type of entity to search for (default: pathway)"
+                },
+                "size": {
+                    "type": "number",
+                    "description": "Number of results to return (1-100, default: 20)",
+                    "minimum": 1,
+                    "maximum": 100
+                }
+            },
+            "required": ["query"]
+        }
+    },
+    {
+        "name": "get_pathway_details",
+        "description": "Get comprehensive information about a specific pathway including components, participants, and hierarchical relationships. Essential for detailed pathway analysis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Reactome pathway stable identifier (e.g., R-HSA-68886) or pathway name for resolution"
+                }
+            },
+            "required": ["id"]
+        }
+    },
+    {
+        "name": "find_pathways_by_gene",
+        "description": "Find all pathways containing a specific gene or protein. Critical for understanding gene function and drug target pathway involvement.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gene": {
+                    "type": "string",
+                    "description": "Gene symbol or UniProt ID (e.g., BRCA1, P04637, ERBB2, trastuzumab target)"
+                },
+                "species": {
+                    "type": "string",
+                    "description": "Species name or taxon ID (default: Homo sapiens). Examples: 'Homo sapiens', 'Mus musculus'"
+                }
+            },
+            "required": ["gene"]
+        }
+    },
+    {
+        "name": "find_pathways_by_disease",
+        "description": "Find disease-associated pathways and mechanisms. Valuable for understanding disease pathophysiology and identifying therapeutic targets.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "disease": {
+                    "type": "string",
+                    "description": "Disease name or DOID identifier. Examples: 'cancer', 'heart failure', 'cardiotoxicity'"
+                },
+                "size": {
+                    "type": "number",
+                    "description": "Number of pathways to return (1-100, default: 25)",
+                    "minimum": 1,
+                    "maximum": 100
+                }
+            },
+            "required": ["disease"]
+        }
+    },
+    {
+        "name": "get_pathway_hierarchy",
+        "description": "Get hierarchical structure and parent/child relationships for a pathway. Important for understanding pathway organization and regulatory relationships.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Reactome pathway stable identifier (e.g., R-HSA-1640170) or pathway name"
+                }
+            },
+            "required": ["id"]
+        }
+    },
+    {
+        "name": "get_pathway_participants",
+        "description": "Get all molecules (proteins, genes, compounds) participating in a pathway. Essential for comprehensive pathway analysis and drug target identification.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Reactome pathway stable identifier (e.g., R-HSA-1640170) or pathway name"
+                }
+            },
+            "required": ["id"]
+        }
+    },
+    {
+        "name": "get_pathway_reactions",
+        "description": "Get all biochemical reactions within a pathway. Critical for understanding molecular mechanisms and identifying intervention points.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Reactome pathway stable identifier (e.g., R-HSA-1640170) or pathway name"
+                }
+            },
+            "required": ["id"]
+        }
+    },
+    {
+        "name": "get_protein_interactions",
+        "description": "Get protein-protein interactions within pathways. Valuable for network analysis and understanding molecular interaction patterns.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "pathwayId": {
+                    "type": "string",
+                    "description": "Reactome pathway stable identifier (e.g., R-HSA-1640170) or pathway name"
+                },
+                "interactionType": {
+                    "type": "string",
+                    "enum": ["protein-protein", "regulatory", "catalysis", "all"],
+                    "description": "Type of interactions to retrieve (default: all)"
+                }
+            },
+            "required": ["pathwayId"]
+        }
+    }
+]

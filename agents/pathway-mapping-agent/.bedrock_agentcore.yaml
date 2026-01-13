@@ -1,0 +1,30 @@
+default_agent: pathway_mapping_agent
+agents:
+  pathway_mapping_agent:
+    name: pathway_mapping_agent
+    entrypoint: /Users/hamzabma/demos/HCLS/riv-target-id/agents/pathway-mapping-agent/pathway_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::366950153493:role/agentcore-pathway_mapping_agent-role
+      execution_role_auto_create: false
+      account: '366950153493'
+      region: us-east-1
+      ecr_repository: 366950153493.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-pathway_mapping_agent
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: pathway_mapping_agent-Y6BvzqCxu6
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:366950153493:runtime/pathway_mapping_agent-Y6BvzqCxu6
+      agent_session_id: e5254d91-32cf-4565-b5a4-96101df39c8b
+    codebuild:
+      project_name: bedrock-agentcore-pathway_mapping_agent-builder
+      execution_role: arn:aws:iam::366950153493:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-7c0ee8193c
+      source_bucket: bedrock-agentcore-codebuild-sources-366950153493-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null
