@@ -42,7 +42,14 @@ The platform offers:
 - **Drug Design Optimization**: AI-assisted hypothesis generation for improved therapeutic design
 - **React-Based Chat Interface**: Modern, responsive UI for real-time agent interactions
 - **Persistent Conversation History**: Resume research sessions seamlessly with AgentCore Memory
-- **Biomedical Tool Integration**: Direct access to PubMed, FDA databases, ChEMBL, STRING, ClinicalTrials.gov, USPTO patents, and more
+- **Comprehensive Biomedical Database Access**: 30+ specialized tools via AgentCore Gateway including:
+  - **Literature & Clinical**: PubMed, ClinicalTrials.gov, FDA OpenFDA
+  - **Drug Discovery**: ChEMBL, DrugBank, PubChem, ZINC
+  - **Protein & Genomics**: UniProt, STRING, Ensembl, GTEx, GEO
+  - **Pathways**: Reactome, KEGG, WikiPathways
+  - **Structural Biology**: PDB, EMDB, AlphaFold
+  - **Patents**: USPTO Patent Search
+  - **And many more specialized databases**
 
 ## Repo Structure
 
@@ -77,7 +84,38 @@ target-identification-platform/
 └── scripts/                       # Deployment and utility scripts
 ```
 
-**Note:** All biomedical tools used by the Unified Research Agent are defined in `gateways/database/function/database.py`. This includes PubMed, FDA, ChEMBL, STRING, ClinicalTrials.gov, USPTO patents, and more.
+**Note:** The Unified Research Agent accesses 30+ biomedical database tools via an AgentCore Gateway, adapted from Stanford's [Biomni project](https://github.com/snap-stanford/Biomni). All tools are defined in `gateways/database/function/database.py`.
+
+## Research Agent with Biomni Tools
+
+The platform uses an **AgentCore Gateway** to expose 30+ specialized biomedical database tools to the Unified Research Agent:
+
+```
+Unified Research Agent → AgentCore Gateway → 30+ Database Tools
+```
+
+### Available Tool Categories
+
+**Literature & Clinical**: PubMed, ClinicalTrials.gov, OpenFDA  
+**Drug Discovery**: ChEMBL, PubChem, ZINC, GToPdb  
+**Proteins & Genomics**: UniProt, STRING, Ensembl, InterPro  
+**Gene Expression**: GEO, GTEx, gnomAD, ClinVar, dbSNP  
+**Pathways**: Reactome, KEGG, WikiPathways  
+**Structural Biology**: PDB, EMDB, AlphaFold  
+**Disease Data**: Open Targets, Monarch, GWAS Catalog  
+**Patents**: USPTO Patent Search  
+**Specialized**: cBioPortal, PRIDE, JASPAR, ReMap, UCSC, and more
+
+### Implementation
+
+**Source**: Adapted from [Biomni database tools](https://github.com/snap-stanford/Biomni/blob/main/biomni/tool/database.py) and [schemas](https://github.com/snap-stanford/Biomni/tree/main/biomni/tool/schema_db)
+
+**Location**: 
+- Tools: `gateways/database/function/database.py`
+- Schemas: `gateways/database/function/schema_db/*.pkl`
+- Gateway: `lib/stacks/backend/agentcore-database-gateway/`
+
+**Reference**: Based on [AWS Research Agent sample](https://github.com/aws-samples/amazon-bedrock-agents-healthcare-lifesciences/tree/main/agents_catalog/28-Research-agent-biomni-gateway-tools)
 
 ## Prerequisites
 
@@ -155,6 +193,8 @@ Once deployed, try these queries with the Unified Research Agent:
 
 ## Documentation
 
-- **Architecture Details**: See `docs/architecture.md`
-- **Agent Specifications**: See `.kiro/specs/` directory
+- **Agent Specifications**: `.kiro/specs/` directory
+- **Tool Implementations**: `gateways/database/function/database.py`
+- **Biomni Project**: [Stanford SNAP Biomni](https://github.com/snap-stanford/Biomni)
+- **AWS Reference**: [Research Agent Sample](https://github.com/aws-samples/amazon-bedrock-agents-healthcare-lifesciences/tree/main/agents_catalog/28-Research-agent-biomni-gateway-tools)
 
