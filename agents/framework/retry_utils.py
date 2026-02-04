@@ -227,7 +227,7 @@ class AWSWaiterHelper:
                 if status in end_statuses:
                     return status
                 
-                time.sleep(interval)
+                time.sleep(interval) # nosemgrep: arbitrary-sleep
                 
             except Exception as e:
                 logger.error(f"Error checking AgentCore status: {e}")
