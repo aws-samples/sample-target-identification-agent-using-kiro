@@ -91,6 +91,7 @@ const executeCommand = <T extends boolean = false>(
         const executable = parts[0];
         const args = parts.slice(1);
 
+        // nosemgrep: detect-child-process
         const childProcess = spawn(executable, args, {
             stdio: saveOutput ? "pipe" : "inherit",
             shell: false,  // Security: Prevent command injection

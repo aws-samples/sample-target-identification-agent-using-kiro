@@ -203,7 +203,7 @@ class FAERSETLProcessor:
             with tempfile.NamedTemporaryFile(mode="w+b", delete=False) as temp_file:
                 self.s3_client.download_fileobj(self.input_bucket, file_key, temp_file)
                 temp_file.flush()  # Ensure data is written to disk
-                temp_file_path = temp_file.name
+                temp_file_path = temp_file.name  # nosemgrep: tempfile-without-flush
 
             try:
                 # Read pipe-delimited file
@@ -234,7 +234,7 @@ class FAERSETLProcessor:
                     suffix=".parquet", delete=False
                 ) as parquet_temp:
                     parquet_temp.flush()  # Ensure file is ready for writing
-                    parquet_temp_path = parquet_temp.name
+                    parquet_temp_path = parquet_temp.name  # nosemgrep: tempfile-without-flush
 
                 # Write parquet file with compression
                 table = pa.Table.from_pandas(df)

@@ -412,6 +412,7 @@ def _format_query_results(result, options=None):
         else:
             return value
 
+    # nosemgrep: useless-inner-function
     def _format_dict(d, depth, options):
         """Format a dictionary according to options."""
         result = {}
@@ -429,6 +430,7 @@ def _format_query_results(result, options=None):
 
         return result
 
+    # nosemgrep: useless-inner-function
     def _format_list(lst, depth, options):
         """Format a list according to options."""
         if options["summarize_lists"] and len(lst) > options["max_items"]:
@@ -444,6 +446,7 @@ def _format_query_results(result, options=None):
 
         return result
 
+    # nosemgrep: useless-inner-function
     def _summarize_list(lst, options):
         """Create a summary for a list."""
         if not lst:

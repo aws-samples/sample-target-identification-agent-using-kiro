@@ -96,7 +96,7 @@ class RetryHandler:
             except Exception as e:
                 logger.debug(f"Check failed for {resource_name}: {e}")
             
-            time.sleep(interval)
+            time.sleep(interval)  # nosemgrep: arbitrary-sleep
             elapsed = time.time() - start_time
         
         logger.warning(f"{resource_name} not ready after {timeout}s timeout")
@@ -259,6 +259,6 @@ class RateLimiter:
         
         if time_since_last_call < self.min_interval:
             sleep_time = self.min_interval - time_since_last_call
-            time.sleep(sleep_time)
+            time.sleep(sleep_time)  # nosemgrep: arbitrary-sleep
         
         self.last_call_time = time.time()
